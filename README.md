@@ -113,8 +113,9 @@ did that in our tests. Then every wrong question costs about 12 seconds, and one
 takes about a minute and a half. `ikewhy` offers your settings three times, and rests at least
 15 seconds before the second time and 30 before the third. It calls it a mismatch only if they
 never got an answer, and each time another question right after them was answered at the first
-try. Otherwise it says that it cannot tell. It can also do that if your DH group makes the
-packets longer than those that got through, as a firewall may drop long packets.
+try. If the peer accepts them on a later try, that is a match. Otherwise `ikewhy` says that it
+cannot tell. It can also say that if your DH group makes the packets longer than those that got
+through, as a firewall may drop long packets.
 
 Such silence is strong evidence, but no proof. A limit on how often you can ask can look the
 same, above all while your real VPN keeps trying to connect from the same address. So stop your
@@ -168,7 +169,7 @@ It does say if the peer uses a post-quantum preshared key (PPK), but not whether
 It does not support, or cannot tell you about:
 
 - IKEv1, and IKE over TCP, which some gateways can use instead of UDP.
-- Less common algorithms, such as AES-CCM, AES-GMAC, Camellia, AES-XCBC, AES-CMAC, `aes192ctr`,
+- Less common algorithms, such as AES-CCM, Camellia, AES-XCBC, AES-CMAC, `aes192ctr`,
   `aes192gcm8`, `aes192gcm12`, DH groups 22, 23, 25 to 30 and 32, and post-quantum key exchange.
 - Which policy is meant for you, if the peer has several that your address may use, for
   example one for your site and one for roaming users. It names the nearest.
@@ -187,7 +188,8 @@ cd ikewhy
 python3 -m unittest
 ```
 
-The tests take about a minute, and talk only to your own computer.
+On Windows, type `py -m unittest`. The tests take about a minute, and talk only to your own
+computer.
 
 ## Contributing
 

@@ -34,8 +34,8 @@ pip install ikewhy
 ikewhy --help
 ```
 
-If `pip` says `externally-managed-environment`, as it does on newer Debian and Ubuntu and with
-Homebrew, use `pipx install ikewhy` instead.
+On newer Debian and Ubuntu, and with Homebrew's Python, `pip` is missing or refuses to install
+programs. Use `pipx install ikewhy` there.
 
 You can also download the one file and run it without installing anything. Then type
 `python3 ikewhy.py` wherever this page says `ikewhy`:

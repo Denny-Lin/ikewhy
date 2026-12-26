@@ -34,11 +34,15 @@ pip install ikewhy
 ikewhy --help
 ```
 
-On newer Debian and Ubuntu, and with Homebrew's Python, `pip` is missing or refuses to install
-programs. Use `pipx install ikewhy` there.
+On some systems the command is `pip3`. If `ikewhy` is not found after the install, type
+`python3 -m ikewhy` instead, or `py -m ikewhy` on Windows.
 
-You can also download the one file and run it without installing anything. Then type
-`python3 ikewhy.py` wherever this page says `ikewhy`:
+Newer Debian and Ubuntu, and Homebrew's Python, do not let `pip` install programs. There,
+install `pipx` with `apt` or `brew`, and use `pipx install ikewhy`.
+
+You can also download [the one file](https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py)
+and run it without installing anything. Then type `python3 ikewhy.py` wherever this page says
+`ikewhy`:
 
 ```
 curl -fLO https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py
@@ -67,7 +71,7 @@ each, two minutes apart: a mismatch of one says nothing about the others.
 | `--port 4500` | use the NAT traversal port. Other ports work too, but without the NAT traversal format |
 | `--source-port 500` | send from port 500 (may need root) |
 | `--timeout 5` | wait longer for each answer (default 2 seconds at the first try, more when it asks again) |
-| `--lang zh` | answer in Chinese, `--lang en` in English (default: the language of your system) |
+| `--lang zh` | answer in Chinese, `--lang en` in English (default: Chinese if `LANG` starts with `zh`, otherwise English) |
 | `-v` | show each question and what the peer answered |
 
 Exit code: 0 match, 1 mismatch, 2 cannot tell, 64 wrong usage, 70 internal error,

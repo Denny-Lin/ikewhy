@@ -8,7 +8,7 @@ When two VPN gateways do not agree on encryption, the other side usually only sa
 gateway a few well-chosen questions, and tells you what differs and what it accepts.
 
 ```
-$ python3 ikewhy.py 192.0.2.1 aes256-sha256-dh14
+$ ikewhy 192.0.2.1 aes256-sha256-dh14
 Checked 192.0.2.1 port 500
 You gave no PRF, so sha256 was used, the same as your hash. If your gateway uses another one, add it, like aes256-sha256-prfsha384-dh14.
 MISMATCH: this is most likely what is wrong:
@@ -27,17 +27,28 @@ This is what the peer allows for the address you ran this from. It may use other
 
 ## Install
 
-You need Python 3.9 or later, and nothing else. Download one file and run it:
+You need Python 3.9 or later, and nothing else.
 
 ```
-curl -LO https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py
+pip install ikewhy
+ikewhy --help
+```
+
+If `pip` says `externally-managed-environment`, as it does on newer Debian and Ubuntu and with
+Homebrew, use `pipx install ikewhy` instead.
+
+You can also download the one file and run it without installing anything. Then type
+`python3 ikewhy.py` wherever this page says `ikewhy`:
+
+```
+curl -fLO https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py
 python3 ikewhy.py --help
 ```
 
 ## Use
 
 ```
-python3 ikewhy.py ADDRESS SETTINGS
+ikewhy ADDRESS SETTINGS
 ```
 
 `ADDRESS` is the other gateway: a name, an IPv4 or an IPv6 address.
@@ -176,8 +187,8 @@ This takes about a minute, and talks only to your own computer.
 ## Contributing
 
 Bug reports, results from other gateways and pull requests are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md). Contributors agree to a short [license agreement](CLA.md).
+[CONTRIBUTING.md](https://github.com/Denny-Lin/ikewhy/blob/main/CONTRIBUTING.md). Contributors agree to a short [license agreement](https://github.com/Denny-Lin/ikewhy/blob/main/CLA.md).
 
 ## License
 
-Copyright (C) 2026 Hungyu Lin and contributors. GPL-3.0-or-later. See [LICENSE](LICENSE).
+Copyright (C) 2026 Hungyu Lin and contributors. GPL-3.0-or-later. See [LICENSE](https://github.com/Denny-Lin/ikewhy/blob/main/LICENSE).

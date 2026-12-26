@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ikewhy"
+version = "1.0.0"
+description = "Find out which setting stops an IPsec VPN (IKEv2) from connecting, without a login on the other side"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Hungyu Lin" }]
+keywords = ["ikev2", "ipsec", "vpn", "no_proposal_chosen", "troubleshooting"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://github.com/Denny-Lin/ikewhy"
+Issues = "https://github.com/Denny-Lin/ikewhy/issues"
+
+[project.scripts]
+ikewhy = "ikewhy:_run"
+
+[tool.setuptools]
+py-modules = ["ikewhy"]

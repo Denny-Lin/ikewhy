@@ -930,7 +930,10 @@ class Gateway:
 
     def run(self):
         while True:
-            data, source = self.sock.recvfrom(65535)
+            try:
+                data, source = self.sock.recvfrom(65535)
+            except ConnectionResetError:  # Windows says so if an earlier answer found nobody
+                continue
             if data == b"stop":
                 return
             self.seen += 1
@@ -1335,7 +1338,8 @@ class Network(unittest.TestCase):
         verdict = w.diagnose(policy(self.MINE), other_program_takes_it)
         self.assertEqual((verdict.fix, verdict.reason), (policy("aes256-sha256-dh19"), "unchecked"))
         for lang in w.TEXT:  # it is not the peer, so say what it was
-            self.assertIn(os.strerror(errno.EADDRINUSE), w.report(policy(self.MINE), verdict, lang))
+            self.assertRegex(w.report(policy(self.MINE), verdict, lang),
+                             rf"\[(Errno|WinError) {errno.EADDRINUSE}\] \w")
 
     def test_peer_behind_a_filter_for_long_packets(self):
         peer = policy("aes256-sha256-dh19")

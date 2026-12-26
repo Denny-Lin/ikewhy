@@ -125,21 +125,24 @@ VPN first if you can.
 
 | Gateway | Version | Notes |
 |---|---|---|
-| strongSwan | 6.1.0 | |
-| Libreswan | 5.3.3 | |
+| strongSwan | 6.1.0 and 6.2.0 | |
+| Libreswan | 5.3.3 and 5.4.2 | |
+| OpenBSD iked | 8.0 | |
 | Cisco Secure Firewall (FTD) | 7.0.1, with ASA 9.16(2)5 inside | |
 | Cisco IOS XE | 26.02.01 | virtual router |
 | Fortinet FortiGate | 7.4.14 | trial VM, which allows only DES |
 | MikroTik RouterOS | 7.25.3 | |
 | Sophos Firewall | 22.0.3 | its IPsec service, set up by hand |
 | Check Point Quantum (Gaia) | R82 | says that it does not use IKEv2 if it does not know your address |
+| Windows Server | 2022 and 2025 | its IKEv2 service, set up with main mode rules of Windows Firewall, not as a VPN server |
 
 The set-ups were made to be like real ones: old and new policies side by side, a PRF that is
 not the hash, cookies, access lists for known addresses, post-quantum preshared keys, and
 firewalls that block after a few questions. Not every gateway had all of that.
 
-Not yet tested: Palo Alto, and a standalone ASA. If you try one, or if `ikewhy` is wrong about
-yours, please open an issue with the output of `-v`. Take out addresses first.
+Not yet tested: Palo Alto, a standalone ASA, and the VPN server role of Windows Server (RRAS).
+If you try one, or if `ikewhy` is wrong about yours, please open an issue with the output of
+`-v`. Take out addresses first.
 
 ## Your address may get blocked
 

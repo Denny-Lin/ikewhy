@@ -43,8 +43,9 @@ install `pipx` with `apt` or `brew`, run `pipx ensurepath`, open a new terminal,
 `pipx install ikewhy`.
 
 You can also save [the one file](https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py)
-from your browser, or with `curl`, and run it without installing anything. Then type
-`python3 ikewhy.py`, or `py ikewhy.py` on Windows, wherever this page says `ikewhy`:
+from your browser, or with `curl` (`curl.exe` in Windows PowerShell), and run it without
+installing anything. Then type `python3 ikewhy.py`, or `py ikewhy.py` on Windows, wherever this
+page says `ikewhy`:
 
 ```
 curl -fLO https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py

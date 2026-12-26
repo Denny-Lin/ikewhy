@@ -42,9 +42,9 @@ Newer Debian and Ubuntu, and Homebrew's Python, do not let `pip` install program
 install `pipx` with `apt` or `brew`, run `pipx ensurepath`, open a new terminal, and type
 `pipx install ikewhy`.
 
-You can also download [the one file](https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py)
-and run it without installing anything. Then type `python3 ikewhy.py`, or `py ikewhy.py` on
-Windows, wherever this page says `ikewhy`:
+You can also save [the one file](https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py)
+from your browser, or with `curl`, and run it without installing anything. Then type
+`python3 ikewhy.py`, or `py ikewhy.py` on Windows, wherever this page says `ikewhy`:
 
 ```
 curl -fLO https://raw.githubusercontent.com/Denny-Lin/ikewhy/main/ikewhy.py
@@ -96,7 +96,7 @@ Use it only on gateways that you own or are allowed to test.
    that is exactly yours, phase 1 encryption is fine.
 2. It offers exactly your settings. If the peer accepts, phase 1 encryption is fine.
 3. If the policy from step 1 differs from yours in more than one setting, the peer may
-   have a closer one. So it offers everything that differs from yours in one setting,
+   have a closer one. So `ikewhy` offers everything that differs from yours in one setting,
    then in two, and so on.
 4. It checks the answer: yours must still fail, and the corrected settings must work
    when offered alone.
@@ -109,15 +109,15 @@ there is no answer, it gives up after about 24 seconds.
 
 Some gateways never refuse: they do not answer settings that they do not accept. FortiGate 7.4
 did that in our tests. Then every wrong question costs about 12 seconds, and one wrong setting
-takes about a minute and a half. `ikewhy` asks your settings three times, and rests at least 15
-seconds before the second time and 30 before the third. It calls it a mismatch only if they
+takes about a minute and a half. `ikewhy` offers your settings three times, and rests at least
+15 seconds before the second time and 30 before the third. It calls it a mismatch only if they
 never got an answer, and each time another question right after them was answered at the first
 try. Otherwise it says that it cannot tell. It can also do that if your DH group makes the
 packets longer than those that got through, as a firewall may drop long packets.
 
-That is strong evidence, but no proof. A limit on how often you can ask can look the same,
-above all while your real VPN keeps trying to connect from the same address. So stop your VPN
-first if you can.
+Such silence is strong evidence, but no proof. A limit on how often you can ask can look the
+same, above all while your real VPN keeps trying to connect from the same address. So stop your
+VPN first if you can.
 
 ## Tested with
 
@@ -144,7 +144,7 @@ yours, please open an issue with the output of `-v`. Take out addresses first.
 Some gateways are set up to block an address after a number of failed or unfinished connections,
 sometimes until an administrator removes the block. Your real VPN uses the same address, so it
 would be blocked too. `ikewhy` therefore asks little and waits between questions. But one
-question can take up to about seven packets, and a whole run up to about 45 if the peer asks for
+question can take up to about nine packets, and a whole run up to about 45 if the peer asks for
 cookies. It can be more with DH group 18, or if packets get lost. `ikewhy` cannot know the limit
 of the peer. If you can, tell the administrator of the peer first.
 
@@ -186,7 +186,7 @@ cd ikewhy
 python3 -m unittest
 ```
 
-This takes about a minute, and talks only to your own computer.
+The tests take about a minute, and talk only to your own computer.
 
 ## Contributing
 

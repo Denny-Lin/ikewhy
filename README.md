@@ -1,5 +1,7 @@
 # ikewhy
 
+[![Tested on Python 3.9 through 3.15](https://img.shields.io/badge/Python%20tested-3.9%E2%80%933.15-3776AB)](https://github.com/Denny-Lin/ikewhy/actions/workflows/release.yml)
+
 **Find out which setting stops an IPsec VPN (IKEv2) from connecting, without a login on the
 other side.**
 

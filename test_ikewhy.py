@@ -909,11 +909,12 @@ class Gateway:
 
     def __init__(self, policies, cookie=False, drop=0, stop=None, largest=65535, raw=None,
                  marker=b"", wants=0, change=None, family=socket.AF_INET, strict_group=False,
-                 copies=1, ppk=None, mute=False):
+                 copies=1, ppk=None, mute=False, bare=False):
         self.policies, self.cookie, self.drop, self.stop = policies, cookie, drop, stop
         self.largest, self.raw, self.marker = largest, raw, marker
         self.wants, self.change, self.ppk = wants, change, ppk
         self.strict_group, self.copies, self.mute = strict_group, copies, mute
+        self.bare = bare  # leaves the marker out of answers that only notify
         self.sources, self.spis = [], []
         self.seen, self.errors = 0, []
         self.sock = socket.socket(family, socket.SOCK_DGRAM)
@@ -949,8 +950,9 @@ class Gateway:
             except Exception as error:
                 self.errors.append(repr(error))
                 continue
+            marker = b"" if self.bare and answer and answer[16] == 41 else self.marker
             for _ in range(self.copies if answer else 0):
-                self.sock.sendto(self.marker + answer, source)
+                self.sock.sendto(marker + answer, source)
 
     @staticmethod
     def message(spi, first, body, own=bytes(8), version=0x20):
@@ -1522,6 +1524,26 @@ class Network(unittest.TestCase):
             big = Gateway([policy(self.MINE)], change=lambda r, size=size: r.update(
                 nonce=bytes(size)))
             self.assertEqual(self.check(self.MINE, big).result == w.MATCH, fine, size)
+
+    def test_refusals_and_cookies_without_marker(self):
+        """Port 4500: RFC 7296, section 3.1 wants the marker, but some peers forget it."""
+        for cookie in (False, True):
+            for peer in (self.MINE, "aes256-sha256-dh19", "aes128-sha256-dh14",
+                         "aes256-sha384-dh20"):
+                with self.subTest(peer=peer, cookie=cookie):
+                    gateway = Gateway([policy(peer)], marker=bytes(4), cookie=cookie, bare=True)
+                    verdict = self.check(self.MINE, gateway)
+                    self.assertEqual(verdict.result, w.MATCH if peer == self.MINE else w.MISMATCH)
+                    if peer != self.MINE:
+                        self.assertEqual(verdict.fix, policy(peer))
+        zeros = mock.patch.object(w.secrets, "token_bytes", lambda n: bytes(4) + b"x" * (n - 4))
+        for bare in (False, True):  # an SPI that starts like the marker
+            with self.subTest(bare=bare), zeros:
+                gateway = Gateway([policy("aes128-sha256-dh14")], marker=bytes(4), bare=bare)
+                self.addCleanup(gateway.close)
+                peer = w.Peer("127.0.0.1", gateway.port, timeout=0.08, pace=0)
+                peer.marker = gateway.marker
+                self.assertEqual(peer.ask(w.make_offer(policy(self.MINE)), 14).result, w.REFUSED)
 
     def test_answer_after_a_lost_packet_is_late(self):
         gateway = Gateway([policy(self.MINE)], drop=1)

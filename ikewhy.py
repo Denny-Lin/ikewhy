@@ -491,9 +491,8 @@ class Peer:
                         break
                     sock.settimeout(left)
                     data = sock.recv(65535)
-                    if not data.startswith(self.marker):
-                        continue
-                    data = data[len(self.marker):]
+                    if data[:8] != spi:  # some peers leave the marker out of refusals and cookies
+                        data = data.removeprefix(self.marker)
                     if data[:8] != spi:
                         continue
                     if data in old:  # most likely a late copy

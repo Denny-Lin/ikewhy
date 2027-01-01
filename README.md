@@ -134,6 +134,7 @@ VPN first if you can.
 | Cisco IOS XE | 26.02.01 | virtual router |
 | Fortinet FortiGate | 7.4.14 | trial VM, which allows only DES |
 | MikroTik RouterOS | 7.25.3 | |
+| Palo Alto Networks PAN-OS | 11.1.4 | VM-Series in a lab |
 | Sophos Firewall | 22.0.3 | its IPsec service, set up by hand |
 | Check Point Quantum (Gaia) | R82 | says that it does not use IKEv2 if it does not know your address |
 | Windows Server | 2022 and 2025 | its IKEv2 service, set up with main mode rules of Windows Firewall, not as a VPN server |
@@ -142,7 +143,7 @@ The set-ups were made to be like real ones: old and new policies side by side, a
 not the hash, cookies, access lists for known addresses, post-quantum preshared keys, and
 firewalls that block after a few questions. Not every gateway had all of that.
 
-Not yet tested: Palo Alto, a standalone ASA, and the VPN server role of Windows Server (RRAS).
+Not yet tested: a standalone ASA and the VPN server role of Windows Server (RRAS).
 If you try one, or if `ikewhy` is wrong about yours, please open an issue with the output of
 `-v`. Take out addresses first.
 

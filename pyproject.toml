@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ikewhy"
-version = "1.0.0"
+version = "1.0.1"
 description = "Find out which setting stops an IPsec VPN (IKEv2) from connecting, without a login on the other side"
 readme = "README.md"
 requires-python = ">=3.9"
